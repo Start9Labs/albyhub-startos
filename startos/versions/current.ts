@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.24.9:0',
+  version: '1.24.10:0',
   releaseNotes: {
     en_US:
-      'Updated Alby Hub to 1.24.9. Adds a hold invoices permission for app connections, lets you edit an active auto swap, shows when a swap-in deposit confirms, accepts uppercase taproot addresses when sending, and improves matching of received payments to transactions. Full changes: https://github.com/getAlby/hub/compare/v1.24.8...v1.24.9',
+      'Updated Alby Hub to 1.24.10. Rounds sub-satoshi amounts correctly and validates payment amounts, leaves headroom in the maximum swap-out amount so swaps no longer fail at the limit, tightens validation of hold invoice and swap refund requests from app connections, and fixes filtering of the app connections list. Full changes: https://github.com/getAlby/hub/compare/v1.24.9...v1.24.10',
     es_ES:
-      'Actualiza Alby Hub a 1.24.9. Añade un permiso de facturas retenidas para las conexiones de aplicaciones, permite editar un intercambio automático activo, muestra cuándo se confirma un depósito de intercambio entrante, acepta direcciones taproot en mayúsculas al enviar y mejora la asociación de los pagos recibidos con las transacciones. Cambios completos: https://github.com/getAlby/hub/compare/v1.24.8...v1.24.9',
+      'Actualiza Alby Hub a 1.24.10. Redondea correctamente los importes inferiores a un satoshi y valida los importes de los pagos, deja margen en el importe máximo de intercambio saliente para que los intercambios ya no fallen en el límite, refuerza la validación de las solicitudes de facturas retenidas y de reembolso de intercambios de las conexiones de aplicaciones y corrige el filtrado de la lista de conexiones de aplicaciones. Cambios completos: https://github.com/getAlby/hub/compare/v1.24.9...v1.24.10',
     de_DE:
-      'Aktualisiert Alby Hub auf 1.24.9. Fügt eine Berechtigung für Hold-Rechnungen bei App-Verbindungen hinzu, erlaubt das Bearbeiten eines aktiven Auto-Swaps, zeigt an, wann eine Swap-in-Einzahlung bestätigt ist, akzeptiert Taproot-Adressen in Großbuchstaben beim Senden und ordnet empfangene Zahlungen zuverlässiger Transaktionen zu. Alle Änderungen: https://github.com/getAlby/hub/compare/v1.24.8...v1.24.9',
+      'Aktualisiert Alby Hub auf 1.24.10. Rundet Beträge unter einem Satoshi korrekt und prüft Zahlungsbeträge, lässt beim maximalen Swap-out-Betrag Spielraum, damit Swaps an der Grenze nicht mehr fehlschlagen, prüft Hold-Rechnungs- und Swap-Erstattungsanfragen von App-Verbindungen strenger und behebt das Filtern der Liste der App-Verbindungen. Alle Änderungen: https://github.com/getAlby/hub/compare/v1.24.9...v1.24.10',
     pl_PL:
-      'Aktualizuje Alby Hub do wersji 1.24.9. Dodaje uprawnienie do faktur wstrzymanych dla połączeń aplikacji, pozwala edytować aktywną automatyczną wymianę, pokazuje potwierdzenie depozytu wymiany przychodzącej, akceptuje adresy taproot pisane wielkimi literami przy wysyłaniu i lepiej dopasowuje otrzymane płatności do transakcji. Pełna lista zmian: https://github.com/getAlby/hub/compare/v1.24.8...v1.24.9',
+      'Aktualizuje Alby Hub do wersji 1.24.10. Poprawnie zaokrągla kwoty poniżej jednego satoshi i weryfikuje kwoty płatności, zostawia zapas przy maksymalnej kwocie wymiany wychodzącej, aby wymiany nie kończyły się błędem na limicie, zaostrza weryfikację żądań faktur wstrzymanych i zwrotów wymian od połączeń aplikacji oraz naprawia filtrowanie listy połączeń aplikacji. Pełna lista zmian: https://github.com/getAlby/hub/compare/v1.24.9...v1.24.10',
     fr_FR:
-      "Met à jour Alby Hub vers 1.24.9. Ajoute une autorisation de factures retenues pour les connexions d'applications, permet de modifier un échange automatique actif, indique quand un dépôt d'échange entrant est confirmé, accepte les adresses taproot en majuscules lors des envois et associe mieux les paiements reçus aux transactions. Modifications complètes : https://github.com/getAlby/hub/compare/v1.24.8...v1.24.9",
+      "Met à jour Alby Hub vers 1.24.10. Arrondit correctement les montants inférieurs à un satoshi et valide les montants des paiements, garde une marge sur le montant maximal d'échange sortant pour que les échanges n'échouent plus à la limite, renforce la validation des demandes de factures retenues et de remboursement d'échange provenant des connexions d'applications, et corrige le filtrage de la liste des connexions d'applications. Modifications complètes : https://github.com/getAlby/hub/compare/v1.24.9...v1.24.10",
   },
   migrations: {
     up: async () => {},
