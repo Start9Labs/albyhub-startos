@@ -174,11 +174,13 @@ An LDK install from before the choice existed had no `LDK_ELECTRUM_SERVER` set, 
 
 ## Health Checks
 
+The Web Interface check confirms the UI port is listening, not that the wallet can reach its backend. See [Dependencies](#dependencies) for the separate backend readiness check.
+
 | Check                     | Method                 | Grace Period |
 | ------------------------- | ---------------------- | ------------ |
 | `primary` "Web Interface" | Port 8080 is listening | SDK default  |
 
-The Web Interface check passes when Alby Hub listens on port 8080. It does not verify the wallet's connection to its backend. If the UI loads but wallet unlock cannot connect to the node, check Alby Hub's logs for TLS or credential errors. See [Dependencies](#dependencies) for the separate backend readiness check.
+If the UI loads but wallet unlock cannot connect to the node, check Alby Hub's logs for TLS or credential errors.
 
 ## Backups and Restore
 
