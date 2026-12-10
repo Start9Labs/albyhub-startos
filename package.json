@@ -1,7 +1,7 @@
 {
   "name": "albyhub-startos",
   "dependencies": {
-    "@start9labs/start-sdk": "4.1.0",
+    "@start9labs/start-sdk": "5.0.0",
     "cln-startos": "github:Start9Labs/cln-startos#next",
     "electrs-startos": "github:Start9Labs/electrs-startos#next",
     "fulcrum-startos": "github:Start9Labs/fulcrum-startos#next",

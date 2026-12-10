@@ -110,7 +110,9 @@ Process recovery does not preserve an unlocked wallet. Upstream starts the walle
 
 LDK reads the chain from the Electrum server in `ELECTRUM_SERVER`; with `alby` the package leaves `LDK_ELECTRUM_SERVER` unset, so upstream's default, Alby's `ssl://electrum.getalbypro.com:50002`, applies. The embedded backends otherwise reach third-party servers on upstream defaults the package does not set: LDK takes inbound liquidity from Lightning service providers (an LSPS2 provider from Alby's channel-peer suggestions, Megalith otherwise), and, for a node created with a paid Alby account, stores its channel state on Alby's VSS server (`LDK_VSS_URL`, `https://vss.getalbypro.com/vss`). Bark uses Second's Ark and Esplora servers.
 
-Addresses are resolved over the local service bridge from each dependency's own host binding rather than by hostname, and `main` holds that resolution in a reactive `const`. This address watch reruns `main` when the backend's address genuinely moves — installed, uninstalled, re-ported — not when an update preserves that address. The readiness gate can still restart the process if an update leaves the backend unready long enough. If the backend is not reachable when Alby Hub starts, `main` throws with a message naming it rather than starting a wallet that cannot see its node.
+`main` resolves the selected dependency's bridge address, `startos.internal:<assigned port>`, from its host binding. LND's exported gRPC certificate must cover `startos.internal`. StartOS forwards Core Lightning gRPC over raw TCP, and Alby Hub verifies its certificate against `cln`.
+
+The address watch reruns `main` when the resolved address changes, not when an update preserves it. The readiness gate can still restart the process if an update leaves the backend unready long enough. If the binding has no bridge address at startup, `main` throws an error naming the backend instead of starting Alby Hub.
 
 ## Network Access and Interfaces
 
@@ -172,13 +174,13 @@ An LDK install from before the choice existed had no `LDK_ELECTRUM_SERVER` set, 
 
 ## Health Checks
 
-One check, on the primary daemon.
+The Web Interface check confirms the UI port is listening, not that the wallet can reach its backend. See [Dependencies](#dependencies) for the separate backend readiness check.
 
 | Check                     | Method                 | Grace Period |
 | ------------------------- | ---------------------- | ------------ |
 | `primary` "Web Interface" | Port 8080 is listening | SDK default  |
 
-It confirms the web server is up, which for an on-server backend also implies the backend was reachable at start — the daemon would not have got this far otherwise. A failure after a period of running therefore points at the application, not at the backend; a failure to start at all is more likely the backend, and the service logs carry the explicit message.
+If the UI loads but wallet unlock cannot connect to the node, check Alby Hub's logs for TLS or credential errors.
 
 ## Backups and Restore
 
