@@ -40,6 +40,10 @@ const dict = {
   'Electrs is not yet reachable on the internal network. Ensure Electrs is installed and running.': 36,
   'Backend Readiness': 37,
   'Waiting for the selected local backend to be ready': 38,
+  'Set LND Grace Period': 39,
+  'How long to keep Alby Hub running when LND becomes unavailable.': 40,
+  'An unlocked wallet may stay unlocked during this time. Payments may be unavailable until LND recovers.': 41,
+  'LND Grace Period': 42,
 } as const
 
 export type I18nKey = keyof typeof dict

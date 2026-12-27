@@ -41,6 +41,10 @@ export default {
     36: 'Electrs aún no es accesible en la red interna. Asegúrese de que Electrs esté instalado y en ejecución.',
     37: 'Disponibilidad del backend',
     38: 'Esperando a que el backend local seleccionado esté listo',
+    39: 'Configurar el período de gracia de LND',
+    40: 'Cuánto tiempo mantener Alby Hub en ejecución si LND deja de estar disponible.',
+    41: 'La cartera puede permanecer desbloqueada durante este tiempo. Es posible que los pagos no estén disponibles hasta que LND se recupere.',
+    42: 'Período de gracia de LND',
   },
   de_DE: {
     0: 'Alby Hub wird gestartet!',
@@ -82,6 +86,10 @@ export default {
     36: 'Electrs ist im internen Netzwerk noch nicht erreichbar. Stellen Sie sicher, dass Electrs installiert ist und läuft.',
     37: 'Backend-Bereitschaft',
     38: 'Warten, bis das ausgewählte lokale Backend bereit ist',
+    39: 'Wartezeit für LND festlegen',
+    40: 'Wie lange Alby Hub weiterläuft, wenn LND nicht mehr erreichbar ist.',
+    41: 'Eine entsperrte Wallet kann während dieser Zeit entsperrt bleiben. Zahlungen sind eventuell erst wieder möglich, wenn LND erreichbar ist.',
+    42: 'Wartezeit für LND',
   },
   pl_PL: {
     0: 'Uruchamianie Alby Hub!',
@@ -123,6 +131,10 @@ export default {
     36: 'Electrs nie jest jeszcze osiągalny w sieci wewnętrznej. Upewnij się, że Electrs jest zainstalowany i uruchomiony.',
     37: 'Gotowość backendu',
     38: 'Oczekiwanie na gotowość wybranego lokalnego backendu',
+    39: 'Ustaw czas oczekiwania na LND',
+    40: 'Jak długo Alby Hub ma działać po utracie dostępu do LND.',
+    41: 'Odblokowany portfel może pozostać odblokowany w tym czasie. Płatności mogą być niedostępne do czasu przywrócenia LND.',
+    42: 'Czas oczekiwania na LND',
   },
   fr_FR: {
     0: "Démarrage d'Alby Hub !",
@@ -164,5 +176,9 @@ export default {
     36: "Electrs n'est pas encore joignable sur le réseau interne. Assurez-vous qu'Electrs est installé et en cours d'exécution.",
     37: 'Disponibilité du backend',
     38: 'En attente de la disponibilité du backend local sélectionné',
+    39: 'Définir le délai de grâce de LND',
+    40: 'Durée pendant laquelle Alby Hub reste actif si LND devient indisponible.',
+    41: 'Un portefeuille déverrouillé peut le rester pendant ce délai. Les paiements peuvent être indisponibles jusqu’au rétablissement de LND.',
+    42: 'Délai de grâce de LND',
   },
 } satisfies Record<string, LangDict>
