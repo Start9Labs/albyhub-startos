@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.24.11:0',
+  version: '1.24.11:1',
   releaseNotes: {
     en_US:
-      'Budget warnings now include fees. Improved payment status tracking for LND and phoenixd.',
+      'LND users can now choose how long Alby Hub waits before stopping when LND becomes unavailable. The default remains 35 seconds.',
     es_ES:
-      'Los avisos de presupuesto ahora incluyen las comisiones. Se ha mejorado el seguimiento del estado de los pagos en LND y phoenixd.',
+      'Los usuarios de LND pueden elegir cuánto espera Alby Hub antes de detenerse si LND deja de estar disponible. El valor predeterminado sigue siendo de 35 segundos.',
     de_DE:
-      'Budgetwarnungen berücksichtigen jetzt Gebühren. Der Zahlungsstatus wird bei LND und phoenixd zuverlässiger erfasst.',
+      'Wer LND nutzt, kann jetzt festlegen, wie lange Alby Hub bei einem LND-Ausfall bis zum Anhalten wartet. Die Voreinstellung bleibt bei 35 Sekunden.',
     pl_PL:
-      'Ostrzeżenia o budżecie uwzględniają teraz opłaty. Usprawniono śledzenie statusu płatności w LND i phoenixd.',
+      'Użytkownicy LND mogą wybrać, jak długo Alby Hub czeka przed zatrzymaniem w razie utraty dostępu do LND. Domyślny czas to nadal 35 sekund.',
     fr_FR:
-      'Les alertes de budget tiennent désormais compte des frais. Le suivi des paiements sur LND et phoenixd est plus fiable.',
+      'Les utilisateurs de LND peuvent choisir le délai avant l’arrêt d’Alby Hub si LND devient indisponible. Le délai par défaut reste de 35 secondes.',
   },
   migrations: {
     up: async () => {},
