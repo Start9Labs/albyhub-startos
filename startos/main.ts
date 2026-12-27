@@ -18,6 +18,7 @@ import {
 } from 'electrs-startos/startos/utils'
 import { readFile } from 'fs/promises'
 import { sdk } from './sdk'
+import { backendReadiness } from './backendReadiness'
 import { dependencies } from './dependencies'
 import { uiPort } from './utils'
 import { storeJson } from './fileModels/store.json'
@@ -31,8 +32,13 @@ export const main = sdk.setupMain(async ({ effects }) => {
    */
   console.info(i18n('Starting Alby Hub!'))
 
-  const { LN_BACKEND_TYPE, ELECTRUM_SERVER, SETUP_CODE, SETUP_COMPLETED } =
-    (await storeJson.read().once()) ?? {}
+  const {
+    LND_GRACE_SECONDS,
+    LN_BACKEND_TYPE,
+    ELECTRUM_SERVER,
+    SETUP_CODE,
+    SETUP_COMPLETED,
+  } = (await storeJson.read().once()) ?? {}
 
   if (!LN_BACKEND_TYPE) {
     throw new Error(i18n('You must select node type before starting Alby Hub'))
@@ -213,20 +219,16 @@ export const main = sdk.setupMain(async ({ effects }) => {
   // Local backend readiness gates the process, not upstream wallet unlock.
   // A restarted wallet needs its password unless Auto Unlock is enabled.
   // LND/CLN can briefly report "syncing" after a new block.
-  const backendReady = async () =>
-    (await dependencies.check(effects)).satisfied()
-  let wasReady = false
+  const backendReady = backendReadiness(
+    async () => (await dependencies.check(effects)).satisfied(),
+    LN_BACKEND_TYPE === 'LND' ? LND_GRACE_SECONDS : undefined,
+  )
   const daemons = sdk.Daemons.of(effects)
     .addHealthCheck('backend-readiness', {
       ready: {
         display: i18n('Backend Readiness'),
-        fn: async () => {
-          let ready = await backendReady()
-          if (!ready && wasReady) {
-            await new Promise((resolve) => setTimeout(resolve, 35_000))
-            ready = await backendReady()
-          }
-          wasReady = ready
+        fn: async (signal) => {
+          const ready = await backendReady(signal)
           return ready
             ? { result: 'success', message: null }
             : {
