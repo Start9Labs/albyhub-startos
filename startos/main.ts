@@ -18,9 +18,8 @@ import {
 } from 'electrs-startos/startos/utils'
 import { readFile } from 'fs/promises'
 import { sdk } from './sdk'
-import { backendReadiness } from './backendReadiness'
 import { dependencies } from './dependencies'
-import { uiPort } from './utils'
+import { backendReadiness, uiPort } from './utils'
 import { storeJson } from './fileModels/store.json'
 import { i18n } from './i18n'
 

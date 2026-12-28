@@ -31,9 +31,13 @@ The web interface is where you manage your wallet: send and receive, manage chan
 
 Before you use **Link your Alby Account**, confirm that the Alby account shown in Alby Hub is your own: linking gives that account a connection to your hub. Keep the **Web UI** interface's addresses limited to networks you trust.
 
-With a backend on this server (LND, Core Lightning, phoenixd, or Fulcrum or Electrs for LDK), Alby Hub waits for it to be running and, where it syncs, fully synced before starting. If the backend stops or falls behind, Alby Hub stops its process and restarts it once the backend is ready again. The **Backend Readiness** health check shows when it is waiting.
+With a backend on this server (LND, Core Lightning, phoenixd, or Fulcrum or Electrs for LDK), Alby Hub waits for it to be running and, where it syncs, fully synced before starting. If the backend stops or falls behind and does not recover within the grace period, Alby Hub stops its process and restarts it once the backend is ready again. The **Backend Readiness** health check shows when it is waiting to restart.
 
 After that restart, open the **Web UI** and unlock the wallet again unless Alby Hub's **Auto Unlock** was enabled. Until unlocked, Nostr Wallet Connect stays offline and an embedded LDK node remains stopped. A green **Web Interface** health check means the UI is available, not that the wallet is unlocked.
+
+### Giving LND more time to recover
+
+If you use LND and it often needs more than 35 seconds to recover, stop Alby Hub and run **Set LND Grace Period** to give LND more time before Alby Hub stops. The wallet may stay unlocked while it waits, but payments and Nostr Wallet Connect may be unavailable. Alby Hub still waits for LND to be ready before it starts.
 
 ### Changing the Electrum server
 

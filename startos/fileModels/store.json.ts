@@ -1,6 +1,6 @@
 import { FileHelper, z } from '@start9labs/start-sdk'
-import { graceSeconds } from '../backendReadiness'
 import { sdk } from '../sdk'
+import { defaultLndGraceSeconds, lndGraceSeconds } from '../utils'
 
 const shape = z.looseObject({
   LN_BACKEND_TYPE: z
@@ -11,7 +11,7 @@ const shape = z.looseObject({
     .enum(['fulcrum', 'electrs', 'alby'])
     .nullable()
     .catch(null),
-  LND_GRACE_SECONDS: z.enum(graceSeconds).catch('35'),
+  LND_GRACE_SECONDS: z.enum(lndGraceSeconds).catch(defaultLndGraceSeconds),
   SETUP_CODE: z.string().nullable().catch(null),
   SETUP_COMPLETED: z.boolean().catch(false),
 })

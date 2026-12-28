@@ -1,6 +1,7 @@
 import { storeJson } from '../fileModels/store.json'
 import { i18n } from '../i18n'
 import { sdk } from '../sdk'
+import { defaultLndGraceSeconds, lndGracePeriodValues } from '../utils'
 
 export const setLndGracePeriod = sdk.Action.withInput(
   'set-lnd-grace-period',
@@ -22,19 +23,14 @@ export const setLndGracePeriod = sdk.Action.withInput(
   sdk.InputSpec.of({
     LND_GRACE_SECONDS: sdk.Value.select({
       name: i18n('LND Grace Period'),
-      values: {
-        '35': '35 s',
-        '120': '2 min',
-        '300': '5 min',
-        '600': '10 min',
-        '900': '15 min',
-      },
-      default: '35',
+      values: lndGracePeriodValues,
+      default: defaultLndGraceSeconds,
     }),
   }),
   async () => ({
     LND_GRACE_SECONDS:
-      (await storeJson.read((s) => s.LND_GRACE_SECONDS).once()) ?? '35',
+      (await storeJson.read((s) => s.LND_GRACE_SECONDS).once()) ??
+      defaultLndGraceSeconds,
   }),
   async ({ effects, input }) => {
     await storeJson.merge(effects, {

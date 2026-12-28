@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { setImmediate } from 'node:timers/promises'
-import { backendReadiness, graceSeconds } from '../startos/backendReadiness.ts'
+import { backendReadiness, lndGraceSeconds } from '../startos/utils.ts'
 
-function fixture(t, grace) {
+function fixture(t, grace, earlyWakeMs = 0) {
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 0 })
-  t.mock.method(performance, 'now', () => Date.now())
+  t.mock.method(performance, 'now', () => Math.max(0, Date.now() - earlyWakeMs))
   const controller = new AbortController()
   let available = false
   const probe = t.mock.fn(async () => available)
@@ -46,7 +46,17 @@ test('default rechecks once after 35 seconds', async (t) => {
   assert.equal(f.probe.mock.callCount(), 3)
 })
 
-for (const grace of graceSeconds) {
+test('default outage gets no second retry if the timer wakes early', async (t) => {
+  const f = fixture(t, undefined, 1)
+  await f.run(true)
+  const result = f.run(false)
+  await f.tick(35000)
+  await f.tick(1)
+  assert.equal(await result, false)
+  assert.equal(f.probe.mock.callCount(), 3)
+})
+
+for (const grace of lndGraceSeconds) {
   test(`expires at ${grace} s and requires recovery before granting grace again`, async (t) => {
     const f = fixture(t, grace)
     await f.run(true)
